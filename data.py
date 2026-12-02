@@ -38,7 +38,7 @@ def diler(player:list,cards:list):
 def print_cards(player) -> list:
     to_print = []
     for i in range(0,4):
-        if i > 2 or i < 3:
+        if i in[0,3]:
             to_print.append(f"[{i}]{player[i][1]}{player[i][2]} ")
         else:
             to_print.append(f"[{i}]?")

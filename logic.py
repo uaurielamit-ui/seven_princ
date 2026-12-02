@@ -2,7 +2,7 @@
 def player_choice(player,cards,discard):
     choice = False
     while choice not in ["1","2","3"]:
-        choice = input("to end game press 1 to get new card press 2 to get top discard press 3")
+        choice = input("to end game press 1 to get new card press 2 to get top discard press 3: ")
     if choice == "1":
         return "end"
     elif choice == "2":
@@ -27,25 +27,25 @@ def comp_logic(comp,familier_c,cards,discard):
         if sum(known_c) <= 5:
             return "end"
     else:
-        if discard[-1] <= 1:
+        if discard[-1][0] <= 1:
             card = discard.pop(-1)
-            comp_insert(comp,card,known_c,discard)
+            comp_insert(comp,card,familier_c,discard)
         else:
             card = cards.pop()
-            if len(known_c) < 4:
-                comp_insert(comp,card,known_c,discard)
+            if len(familier_c) < 4:
+                comp_insert(comp,card,familier_c,discard)
             else:
                 s = 0
-                for k in known_c:
+                for k in familier_c:
                     if k < card[0]:
                         s += 1
                 if s == 4:
                     discard.append(card)
                 else:
-                    comp_insert(comp,card,known_c,discard)
+                    comp_insert(comp,card,familier_c,discard)
 
-def comp_insert(comp,card,known_c,discard):
-    if known_c == 4:
+def comp_insert(comp,card,familier_c,discard):
+    if familier_c == 4:
         s = 0
         for c in comp:
             if comp[0]<card[0]:
@@ -53,16 +53,16 @@ def comp_insert(comp,card,known_c,discard):
         if s == 4:
             discard.append(card)
             return
-    for k in known_c:
+    for k in familier_c:
         if comp[k][0]> card[0]:
-            discard.append(comp[1][k])
+            discard.append(comp[k])
             comp[k] = card
             return
     for i in range (len(comp)):
-        if i not in known_c:
+        if i not in familier_c:
             discard.append(comp[i])
             comp[i] = card
-            known_c.append(i)
+            familier_c.append(i)
 
 def make_change(player, card, discard):
     choice = False
